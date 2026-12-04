@@ -80,14 +80,14 @@ function MathOptAI.add_predictor(
                 model,
                 [predictor.beta * (x[i] - y[i]), 1, u1[i]] in
                 MOI.ExponentialCone()
-            )
+            ),
         )
         push!(
             cons,
             JuMP.@constraint(
                 model,
                 [-predictor.beta * y[i], 1, u2[i]] in MOI.ExponentialCone()
-            )
+            ),
         )
         push!(cons, JuMP.@constraint(model, u1[i] + u2[i] <= 1))
     end
